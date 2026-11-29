@@ -6,7 +6,6 @@ const globalForOracle = globalThis as typeof globalThis & {
     oraclePool?: oracledb.Pool;
     oraclePoolPromise?: Promise<oracledb.Pool>;
 };
-//   console.log("\nX\nX\nX\nX\nX\nX\nX\Nx\n"+process.env.ORACLE_CONNECTION_STRING+"\nX\nX\nX\nX\nX\nX\nX\Nx\n");
 
 async function getPool(): Promise<oracledb.Pool> {
     if (!globalForOracle.oraclePoolPromise) {
@@ -20,7 +19,6 @@ async function getPool(): Promise<oracledb.Pool> {
                 "Missing Oracle environment variables. Check your .env configuration."
             );
         }
-
         globalForOracle.oraclePoolPromise = oracledb.createPool({
             user,
             password,

@@ -7,34 +7,32 @@ export async function getWardrobeItems(
   userid: number,
 ): Promise<ClothingItem[]> {
   let connection;
-
   try {
     connection = await getConnection();
-
     const result = await connection.execute(
       `
-            SELECT
-                c.ID,
-                c.USERID,
-                c.NAME,
-                c.BRAND,
-                c.COLOR,
-                c.TYPE,
-                c.MATERIAL,
-                c.ITEM_SIZE,
-                c.IMAGE,
-                COALESCE(
-                    (
-                        SELECT JSON_ARRAYAGG(t.TAG)
-                        FROM ItemTags t
-                        WHERE t.ITEMID = c.ID
-                    ),
-                    JSON_ARRAY()
-                ) AS TAGS
-            FROM ClothingItem c
-            WHERE c.USERID = :userid
-            ORDER BY c.ID
-            `,
+        SELECT
+            c.ID,
+            c.USERID,
+            c.NAME,
+            c.BRAND,
+            c.COLOR,
+            c.TYPE,
+            c.MATERIAL,
+            c.ITEM_SIZE,
+            c.IMAGE,
+            COALESCE(
+                (
+                    SELECT JSON_ARRAYAGG(t.TAG)
+                    FROM ItemTags t
+                    WHERE t.ITEMID = c.ID
+                ),
+                JSON_ARRAY()
+            ) AS TAGS
+        FROM ClothingItem c
+        WHERE c.USERID = :userid
+        ORDER BY c.ID
+      `,
       { userid },
       {
         outFormat: oracledb.OUT_FORMAT_OBJECT,
@@ -209,14 +207,13 @@ export async function deleteWardrobeItem(
 
   try {
     connection = await getConnection();
-
     const result = await connection.execute(
       `DELETE FROM ClothingItem
              WHERE ID = :id
              AND USERID = :userid`,
       { id: item_id, userid: user_id },
     );
-
+    
     await connection.commit();
     return (result.rowsAffected ?? 0) > 0;
   } catch (error) {

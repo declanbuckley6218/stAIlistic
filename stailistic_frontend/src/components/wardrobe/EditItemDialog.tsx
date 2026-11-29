@@ -50,7 +50,7 @@ export default function EditItemDialog({
       ...(image && { image }),
     };
     try {
-      const ok = await updateItem(item.id, 1, updates);
+      const ok = await updateItem(item.id, updates);
       if (!ok) return setError("Couldn't save changes.");
       onSaved({ ...item, ...updates });
       onClose();
@@ -72,7 +72,7 @@ export default function EditItemDialog({
         setShowDeleteConfirmation(false);
         setError("");
 
-        const deleted = await deleteItem(item.id, 1);
+        const deleted = await deleteItem(item.id);
 
         if (!deleted) {
             setError("Couldn't delete item.");

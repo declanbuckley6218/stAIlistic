@@ -1,15 +1,16 @@
-import './../../app/globals.css';
 import Link from 'next/link';
 
 interface stailistics {
-    isButton : boolean
-};
-export default function StailisticLogo({isButton}: stailistics) {
-    
-
+    isButton : boolean,
+    href? : string,
+}; 
+const userId = 2;
+export default function StailisticLogo({isButton, href}: stailistics) {
+    const logoLink = (href !== undefined && href.length > 1)? href : "/";
+   
     return(
         (isButton) ? 
-        <Link href='/'>
+        <Link href={logoLink}>
             <StailisticText/>
         </Link>
         : <StailisticText/>

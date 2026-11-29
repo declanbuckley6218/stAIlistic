@@ -108,13 +108,21 @@ export default function WardrobePage() {
   return (
     <div className="min-h-screen">
       <header className="flex items-center justify-between px-8 py-3">
-        <StailisticLogo isButton={true} />
+        <div className="ml-8">
+          <StailisticLogo  isButton={true} href='/dashboard'/>
+
+        </div>
+        <div className="flex flex-col items-center justify-between">
+
+          <h1 className="text-3xl font-bold text-stailistic-text mx-auto">
+            Wardrobe
+          </h1>
+          <p className="mt-1 text-gray-500">
+            Create and manage your wardrobe's article.
+          </p>
+        </div>
         <div className="flex gap-3"></div>
         <div className="flex gap-3">
-          {/* <Button variant="outline" size="lg">
-            <SquarePen />
-            <span className="hidden sm:inline">Select</span>
-          </Button> */}
           <Button size="lg" onClick={() => setShowUpload(true)}>
             <Plus />
             <span className="hidden sm:inline">Upload</span>
