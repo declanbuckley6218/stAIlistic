@@ -92,7 +92,7 @@ export default function WardrobePage() {
   useEffect(() => {
     async function fetchWardrobe() {
       try {
-        const wardrobe = await loadWardrobe(1);
+        const wardrobe = await loadWardrobe();
         setWardrobeItems(wardrobe);
       } catch (error) {
         console.error("Failed to load wardrobe:", error);
@@ -174,9 +174,7 @@ export default function WardrobePage() {
               )
             }
             onDeleted={(deletedId) =>
-              setWardrobeItems((prev) =>
-                prev.filter((i) => i.id !== deletedId)
-              )
+              setWardrobeItems((prev) => prev.filter((i) => i.id !== deletedId))
             }
           />
         )}

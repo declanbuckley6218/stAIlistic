@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  serverExternalPackages: ['oracledb'],
-  partialPrefetching: true,
+  cacheComponents: false,
+  serverExternalPackages: ["oracledb"],
+  partialPrefetching: false,
   reactCompiler: true,
   turbopack: {
     rules: {

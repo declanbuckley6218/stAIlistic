@@ -202,35 +202,35 @@ export async function updateWardrobeItem(
 }
 
 export async function deleteWardrobeItem(
-    item_id: string,
-    user_id: number,
+  item_id: string,
+  user_id: number,
 ): Promise<boolean> {
-    let connection;
+  let connection;
 
-    try {
-        connection = await getConnection();
+  try {
+    connection = await getConnection();
 
-        const result = await connection.execute(
-            `DELETE FROM ClothingItem
+    const result = await connection.execute(
+      `DELETE FROM ClothingItem
              WHERE ID = :id
              AND USERID = :userid`,
-            { id: item_id, userid: user_id },
-        );
+      { id: item_id, userid: user_id },
+    );
 
-        await connection.commit();
-        return (result.rowsAffected ?? 0) > 0;
-    } catch (error) {
-        console.error("Wardrobe Delete Error:", error);
+    await connection.commit();
+    return (result.rowsAffected ?? 0) > 0;
+  } catch (error) {
+    console.error("Wardrobe Delete Error:", error);
 
-        if (connection) {
-            await connection.rollback();
-        }
-        throw error;
-    } finally {
-        if (connection) {
-            await connection.close();
-        }
+    if (connection) {
+      await connection.rollback();
     }
+    throw error;
+  } finally {
+    if (connection) {
+      await connection.close();
+    }
+  }
 }
 
 export async function insertWardrobeItem(
@@ -257,7 +257,10 @@ export async function insertWardrobeItem(
         p_type: item.type,
         p_material: item.material,
         p_size: item.size,
-        p_image: { val: Buffer.from(base64Data, "base64"), type: oracledb.BLOB },
+        p_image: {
+          val: Buffer.from(base64Data, "base64"),
+          type: oracledb.BLOB,
+        },
         p_id: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER },
       },
       { autoCommit: false },
