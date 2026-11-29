@@ -7,27 +7,28 @@ import {
   deleteWardrobeItem,
 } from "@/services/WardrobeDatabaseService";
 import { ClothingItem } from "@/types/wardrobe";
+import { requireUserId } from "@/lib/session";
 
-export async function loadWardrobe(userid: number) {
+export async function loadWardrobe() {
+  const userid = await requireUserId();
   return await getWardrobeController(userid);
 }
 
 export async function updateItem(
   itemId: string,
-  userid: number,
   updates: Partial<Omit<ClothingItem, "id" | "userid">>,
 ) {
+  const userid = await requireUserId();
   return updateWardrobeItem(itemId, userid, updates);
 }
 
-export async function addItem(userid: number, item: Omit<ClothingItem, "id">) {
+export async function addItem(item: Omit<ClothingItem, "id">) {
+  const userid = await requireUserId();
   return insertWardrobeItem(userid, item);
 }
 
-export async function deleteItem(
-  itemId: string,
-  userid: number,
-){
+export async function deleteItem(itemId: string) {
+  const userid = await requireUserId();
   const deleted = await deleteWardrobeItem(itemId, userid);
   return !!deleted;
 }
