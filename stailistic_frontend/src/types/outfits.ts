@@ -13,6 +13,12 @@ export interface Outfit {
     outfitArticles: ClothingItem[];
 }
 
+export const OCCASIONS = ["Casual", "Class", "Formal", "Interview", "Party", "Gym"];
+
+export interface OutfitSuggestion extends SaveOutfitInput {
+    question: string;
+}
+
 export interface SaveOutfitInput {
     outfitID?: number;
     outfitName: string;

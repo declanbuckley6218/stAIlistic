@@ -3,9 +3,10 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { X, Check } from "lucide-react";
+import { X, Check, WandSparkles } from "lucide-react";
 
-import { Outfit, SaveOutfitInput } from "@/types/outfits";
+import { OCCASIONS, Outfit, SaveOutfitInput } from "@/types/outfits";
+import { generateOutfit } from "@/app/actions/outfitterActions";
 import { ClothingItem } from "@/types/wardrobe";
 
 interface CreateOutfitDialogueProps {
@@ -14,6 +15,7 @@ interface CreateOutfitDialogueProps {
     wardrobeArticles: ClothingItem[];
     editingOutfit: Outfit | null;
     onSave: (input: SaveOutfitInput) => Promise<void>;
+    aiMode?: boolean;
 }
 
 export default function CreateOutfitDialogue({
@@ -22,12 +24,17 @@ export default function CreateOutfitDialogue({
     wardrobeArticles,
     editingOutfit,
     onSave,
+    aiMode,
 }: CreateOutfitDialogueProps) {
     const [outfitName, setOutfitName] = useState("");
     const [outfitDescription, setOutfitDescription] = useState("");
     const [outfitStyle, setOutfitStyle] = useState("");
     const [outfitEvent, setOutfitEvent] = useState("");
     const [selectedItemIDs, setSelectedItemIDs] = useState<ClothingItem["id"][]>([]);
+
+    const [occasion, setOccasion] = useState(OCCASIONS[0]);
+    const [generating, setGenerating] = useState(false);
+    const [aiQuestion, setAiQuestion] = useState("");
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -41,6 +48,7 @@ export default function CreateOutfitDialogue({
         setOutfitStyle(editingOutfit?.outfitStyle ?? "");
         setOutfitEvent(editingOutfit?.outfitEvent ?? "");
         setSelectedItemIDs(editingOutfit?.outfitArticles.map((item) => item.id) ?? [],);
+        setAiQuestion("");
         setError("");
     }, [isOpen, editingOutfit]);
 
@@ -52,6 +60,30 @@ export default function CreateOutfitDialogue({
             ? current.filter((id) => id !== itemID)
             : [...current, itemID],
     );}
+
+    async function handleGenerate() {
+        setError("");
+        setGenerating(true);
+
+        try {
+            const suggestion = await generateOutfit(occasion);
+
+            setOutfitName(suggestion.outfitName);
+            setOutfitDescription(suggestion.outfitDescription);
+            setOutfitStyle(suggestion.outfitStyle);
+            setOutfitEvent(suggestion.outfitEvent);
+            setSelectedItemIDs(suggestion.itemIDs);
+            setAiQuestion(suggestion.question);
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : "Something went wrong while generating the outfit.",
+            );
+        } finally {
+            setGenerating(false);
+        }
+    }
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -127,6 +159,47 @@ export default function CreateOutfitDialogue({
                     className="flex min-h-0 flex-1 flex-col"
                 >
                     <div className="flex-1 space-y-5 overflow-y-auto p-5">
+                        {aiMode && !editingOutfit && (
+                            <div className="rounded-lg border border-stailistictext-blue/40 bg-stailistic-blue-faint p-4">
+                                <label
+                                    htmlFor="occasion"
+                                    className="mb-1 block text-sm font-medium text-gray-700"
+                                >
+                                    Ask AI: what should I wear for this occasion?
+                                </label>
+
+                                <div className="flex gap-3">
+                                    <select
+                                        id="occasion"
+                                        value={occasion}
+                                        onChange={(e) => setOccasion(e.target.value)}
+                                        className="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2 outline-none focus:border-stailistic-blue"
+                                    >
+                                        {OCCASIONS.map((o) => (
+                                            <option key={o}>{o}</option>
+                                        ))}
+                                    </select>
+
+                                    <button
+                                        type="button"
+                                        onClick={handleGenerate}
+                                        disabled={generating}
+                                        className="flex items-center gap-2 rounded-lg bg-stailistictext-blue px-4 py-2 font-medium text-white hover:opacity-90 disabled:opacity-50"
+                                    >
+                                        <WandSparkles size={18} />
+                                        {generating ? "Asking AI..." : "Generate"}
+                                    </button>
+                                </div>
+
+                                {aiQuestion && (
+                                    <div className="mt-3 text-sm text-gray-700">
+                                        <p className="font-medium">You asked: {aiQuestion}</p>
+                                        <p className="mt-1">AI answered: {outfitDescription}</p>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
                         {/* Outfit name */}
                         <div>
                             <label
