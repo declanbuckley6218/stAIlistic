@@ -8,11 +8,8 @@ export async function getWardrobeController(
         if (!Number.isInteger(userid) || userid <= 0) {
             throw new Error("Invalid user ID");
         }
-
         const wardrobe = await getWardrobeItems(userid);
-
         return wardrobe;
-
     } catch (error) {
         console.error("Wardrobe Controller Error:", error);
         throw error;

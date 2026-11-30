@@ -1,68 +1,73 @@
 import Link from "next/link";
+import { Shirt, Layers3 } from "lucide-react";
+
 import StailisticLogo from "@/components/ui/stailisticlogo";
 import WardrobePageColumn from "./_components/WardrobePageColumn";
-import EventPageColumn from "./_components/EventPageColumn";
 import OutfitterPageColumn from "./_components/OutfitterPageColumn";
+import NavButton from "@/components/ui/NavButton";
+
 export default function DashboardHome() {
-  return (
-    <div className="flex flex-row items-stretch font-sans  dark:bg-stailistictext-darkgray bg-white h-dvh w-full select-none">
-      <header className="flex flex-col  md:w-74 sm:w-64 h-full shrink-0 bg-stailistic-blue-faint border-r border-r-gray-300 dark:bg-stailistictext-darkgray">
-        <div className="flex justify-center p-4 border-b border-stailistictext-darkgray/30 bg-stailistictext-blue/10">
-          <StailisticLogo isButton={true}/>
+    return (
+        <div className="flex h-dvh w-full overflow-hidden bg-slate-50 font-sans text-slate-800">
+            {/* Sidebar */}
+            <aside className="flex h-full w-16 shrink-0 flex-col border-r border-gray-200 bg-stailistic-blue-faint sm:w-60">
+                {/* Logo */}
+                <div className="flex shrink-0 items-center justify-center border-b border-gray-200 bg-white/60 p-3 sm:p-4">
+                    <div className="hidden sm:block">
+                        <StailisticLogo isButton={true} href="/" />
+                    </div>
+
+                    <span className="text-2xl font-bold text-stailistic-blue-muted sm:hidden">
+                        S
+                    </span>
+                </div>
+
+                {/* Navigation */}
+                <nav className="flex flex-col gap-2 p-2 sm:p-3">
+                    <NavButton
+                        pageTitle="wardrobe"
+                        buttonText="Wardrobe"
+                        smallerText="View, edit, and add clothing"
+                        icon={<Shirt size={20} />}
+                    />
+
+                    <NavButton
+                        pageTitle="outfitter"
+                        buttonText="Outfitter"
+                        smallerText="View, edit, and create outfits"
+                        icon={<Layers3 size={20} />}
+                    />
+                </nav>
+            </aside>
+
+            {/* Main dashboard */}
+            <main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-4 sm:p-6 xl:overflow-hidden">
+                <div className="mx-auto flex min-h-full max-w-[1600px] flex-col gap-5 xl:h-full">
+                    {/* Dashboard heading */}
+                    <header className="shrink-0">
+                        <h1 className="text-2xl font-bold text-stailistic-text sm:text-3xl">
+                            Dashboard
+                        </h1>
+
+                        <p className="mt-1 text-sm text-gray-500 sm:text-base">
+                            Manage your wardrobe and put together outfits.
+                        </p>
+                    </header>
+
+                    {/* Dashboard columns */}
+                    <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 xl:grid-cols-2">
+                        <section className="h-[70vh] min-h-[34rem] min-w-0 xl:h-full">
+                            <WardrobePageColumn />
+                        </section>
+
+                        <section className="h-[70vh] min-h-[34rem] min-w-0 xl:h-full">
+                            <OutfitterPageColumn />
+                        </section>
+                    </div>
+                </div>
+            </main>
         </div>
-
-        <NavButton
-          pageTitle="wardrobe"
-          buttonText="Wardrobe"
-          smallerText="View, Edit and Add to your Wardrobe"
-        />
-        <NavButton
-          pageTitle="outfitter"
-          buttonText="Outfitter"
-          smallerText="View, Edit and Create your Outfits"
-        />
-        {/* <NavButton
-          pageTitle="events"
-          buttonText="Events"
-          smallerText="View, Edit and Create Upcoming Events"
-        /> */}
-      </header>
-
-      <main className="relative flex-1 min-w-0 m-8  overflow-hidden ">
-        <div className="flex flex-row justify-between gap-10  h-full w-full  px-5">
-          <WardrobePageColumn/>
-          <OutfitterPageColumn/>
-          {/* <EventPageColumn/> */}
-        </div>
-      </main>
-    </div>
-  );
+    );
 }
 
 
-
-interface NavButtonProp {
- pageTitle: string,
- buttonText: string,
- smallerText: string
-};
-function NavButton (props: NavButtonProp){
-  return (
-      <Link href={'/'+props.pageTitle} className="h-fit w-fill px-1 mx-3 p-2 border-b bg-white/30 border-stailistictext-gray/30 hover:bg-stailistictext-gray/10 hover:shadow-lg hover:ease-in-out hover:scale-105">
-        <p className="text-stailistictext-blue/80 px-5 font-bold flex justify-center text-2xl xs:text-xl">
-          {props.buttonText}
-        </p>
-        <p className="text-stailistictext-gray/80 font-bold flex justify-center text-sm xs:hidden  text-center">
-          {props.smallerText}
-        </p>
-      </Link>
-  );
-}
-
-export function PageColumnHeader({children}:any){
-  return(
-    <div className="flex justify-center p-2 border-b bg-stailistic-blue-faint border-stailistictext-darkgray/30 ">
-      <p className="stailistic-st font-stretch-90%">{children}</p>
-    </div>
-  )
-}

@@ -43,7 +43,7 @@ function CardImage({ src, alt, type }: ImageCardProps) {
 
 export default function ImageCard(props: ImageCardProps) {
   return (
-    <div className="relative my-auto h-16 w-16 overflow-hidden rounded-2xl border-4 border-white bg-gray-50 shadow-[0_0_15px_3px_rgba(0,0,0,0.1)] select-none hover:scale-103 hover:cursor-pointer sm:h-24 sm:w-24 md:h-32 md:w-32">
+    <div className="relative m-auto h-16 w-16 overflow-hidden rounded-2xl border-4 border-white bg-gray-50 shadow-[0_0_15px_3px_rgba(0,0,0,0.1)] select-none hover:scale-103 hover:cursor-pointer sm:h-24 sm:w-24 md:h-32 md:w-32">
       <CardImage key={props.src} {...props} />
     </div>
   );
