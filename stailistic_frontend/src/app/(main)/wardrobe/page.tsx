@@ -6,11 +6,11 @@ import StailisticLogo from "@/components/ui/stailisticlogo";
 import { Edit, LayoutGrid, List, Plus, SquarePen } from "lucide-react";
 import WardrobeSearchBar, {
   CLOTHING_CATEGORY_MAP,
-} from "../../components/wardrobe/WardrobeSearchBar";
+} from "@/components/wardrobe/WardrobeSearchBar";
 import QuickFilter from "@/components/wardrobe/QuickFilter";
 import { useEffect, useMemo, useState } from "react";
 import { ClothingItem } from "@/types/wardrobe";
-import { loadWardrobe } from "../actions/wardrobeActions";
+import { loadWardrobe } from "../../actions/wardrobeActions";
 import { SelectedFilters } from "@/components/wardrobe/FilterPopover";
 import UploadDialog from "@/components/wardrobe/UploadDialog";
 import EditItemDialog from "@/components/wardrobe/EditItemDialog";
@@ -106,23 +106,18 @@ export default function WardrobePage() {
   if (loading) return <p>Loading wardrobe...</p>;
 
   return (
-    <div className="min-h-screen">
-      <header className="flex items-center justify-between px-8 py-3">
-        <div className="ml-8">
-          <StailisticLogo  isButton={true} href='/dashboard'/>
+    <div className="min-h-full">
+      <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:px-8">
+        <div />
 
-        </div>
-        <div className="flex flex-col items-center justify-between">
-
-          <h1 className="text-3xl font-bold text-stailistic-text mx-auto">
-            Wardrobe
-          </h1>
+        <div className="text-center">
+          <h1 className="text-stailistic-text text-3xl font-bold">Wardrobe</h1>
           <p className="mt-1 text-gray-500">
-            Create and manage your wardrobe's article.
+            Create and manage your wardrobe's articles.
           </p>
         </div>
-        <div className="flex gap-3"></div>
-        <div className="flex gap-3">
+
+        <div className="justify-self-end">
           <Button size="lg" onClick={() => setShowUpload(true)}>
             <Plus />
             <span className="hidden sm:inline">Upload</span>
