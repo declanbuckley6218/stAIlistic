@@ -32,6 +32,7 @@ export default function OutfitterPageColumn() {
 
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [editingOutfit, setEditingOutfit] = useState<Outfit | null>(null);
+    const [aiMode, setAiMode] = useState(false);
 
     const [error, setError] = useState("");
 
@@ -118,7 +119,8 @@ export default function OutfitterPageColumn() {
     }, [outfits, currentSearch, sortOption]);
 
     // Load wardrobe items when the user starts creating or editing an outfit.
-    async function openOutfitDialog(outfit: Outfit | null = null) {
+    async function openOutfitDialog(outfit: Outfit | null = null, ai = false) {
+        setAiMode(ai);
         setError("");
         setEditingOutfit(outfit);
         setLoadingWardrobe(true);
@@ -187,7 +189,8 @@ export default function OutfitterPageColumn() {
         }
     }
 
-     function openGenerateDialog() {
+    function openGenerateDialog() {
+        openOutfitDialog(null, true);
     }
     return (
         <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-stailistictext-gray/20 bg-white shadow-sm">
@@ -199,7 +202,7 @@ export default function OutfitterPageColumn() {
                     <div className="flex gap-3">
                       <Button size="lg" onClick={() => openGenerateDialog()}>
                         <WandSparkles />
-                        <span className="hidden sm:inline">Create Outfit</span>
+                        <span className="hidden sm:inline">Generate Outfit</span>
                       </Button>
                       <Button size="lg" onClick={() => openOutfitDialog()}>
                         <Plus />
@@ -296,6 +299,7 @@ export default function OutfitterPageColumn() {
                 wardrobeArticles={wardrobeArticles}
                 editingOutfit={editingOutfit}
                 onSave={handleSaveOutfit}
+                aiMode={aiMode}
             />
         </div>
     );

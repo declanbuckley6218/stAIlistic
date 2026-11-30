@@ -39,6 +39,7 @@ export default function OutfitterClient({
   // Dialog state.
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingOutfit, setEditingOutfit] = useState<Outfit | null>(null);
+  const [aiMode, setAiMode] = useState(false);
 
   const [pageError, setPageError] = useState("");
 
@@ -103,12 +104,14 @@ export default function OutfitterClient({
   }, [outfits, searchQuery, selectedStyle, selectedEvent, sortOption]);
 
   function openCreateDialog() {
+    setAiMode(false);
     setEditingOutfit(null);
     setPageError("");
     setIsDialogOpen(true);
   }
 
   function openGenerateDialog() {
+    setAiMode(true);
     setEditingOutfit(null);
     setPageError("");
     setIsDialogOpen(true);
@@ -317,6 +320,7 @@ export default function OutfitterClient({
         wardrobeArticles={wardrobeArticles}
         editingOutfit={editingOutfit}
         onSave={handleSaveOutfit}
+        aiMode={aiMode}
       />
     </main>
   );

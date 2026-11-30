@@ -5,12 +5,22 @@ import oracledb from "oracledb";
 import { revalidatePath } from "next/cache";
 import { getConnection } from "@/lib/oracleConnectionCreator";
 import { getCurrentUserId } from "@/lib/session";
-import { Outfit, SaveOutfitInput } from "@/types/outfits";
+import { Outfit, OutfitSuggestion, SaveOutfitInput } from "@/types/outfits";
 import { loadOutfits } from "@/services/outfitterService";
+import { getWardrobeItems } from "@/services/WardrobeDatabaseService";
+import { suggestOutfit } from "@/services/outfitAiService";
 
 export async function loadOutfitsForCurrentUser(): Promise<Outfit[]> {
     const userid = await getAuthenticatedUserID();
     return loadOutfits(userid);
+}
+
+export async function generateOutfit(
+    occasion: string,
+): Promise<OutfitSuggestion> {
+    const userid = await getAuthenticatedUserID();
+    const wardrobe = await getWardrobeItems(userid);
+    return suggestOutfit(wardrobe, occasion);
 }
 
 async function getAuthenticatedUserID(): Promise<number> {
