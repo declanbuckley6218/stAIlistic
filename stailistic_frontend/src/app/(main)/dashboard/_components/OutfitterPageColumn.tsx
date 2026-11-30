@@ -199,7 +199,7 @@ export default function OutfitterPageColumn() {
                     <div className="flex gap-3">
                       <Button size="lg" onClick={() => openGenerateDialog()}>
                         <WandSparkles />
-                        <span className="hidden sm:inline">Create Outfit</span>
+                        <span className="hidden sm:inline">Generate Outfit</span>
                       </Button>
                       <Button size="lg" onClick={() => openOutfitDialog()}>
                         <Plus />
@@ -236,7 +236,7 @@ export default function OutfitterPageColumn() {
             </div>
 
             {/* Outfit list */}
-            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3 no-scrollbar hover:scrollbar-thin">
                 {error && (
                     <p
                         role="alert"

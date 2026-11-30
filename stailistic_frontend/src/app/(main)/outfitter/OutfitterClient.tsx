@@ -13,7 +13,6 @@ import {
   updateOutfit,
   deleteOutfit,
 } from "@/app/actions/outfitterActions";
-import StailisticLogo from "@/components/ui/stailisticlogo";
 import { Plus, WandSparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
