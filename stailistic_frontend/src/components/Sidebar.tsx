@@ -5,15 +5,10 @@ import NavButton from "@/components/ui/NavButton";
 export default function Sidebar() {
   return (
     <aside className="bg-stailistic-blue-faint flex h-full w-16 shrink-0 flex-col border-r border-gray-200 sm:w-60">
-      {/* Logo */}
       <div className="flex shrink-0 items-center justify-center border-b border-gray-200 bg-white/60 p-3 sm:p-4">
         <div className="hidden sm:block">
           <StailisticLogo isButton={true} href="/" />
         </div>
-
-        <span className="text-stailistic-blue-muted text-2xl font-bold sm:hidden">
-          S
-        </span>
       </div>
 
       {/* Navigation */}

@@ -36,13 +36,15 @@ export default function OutfitterCard({
                 ))}
 
                 {Array.from({
-                    length: Math.max(0, 4 - articles.length),
+                    length: Math.max(0, 3 - articles.length),
                 }).map((_, index) => (
                     <div
                         key={`empty-${index}`}
-                        className="flex aspect-square items-center justify-center rounded-md bg-gray-200 text-gray-400"
                     >
-                        No item
+                       <ImageCard
+                            src={"/NoImageFound.png"}
+                            alt={"No Item"}
+                        />
                     </div>
                 ))}
             </div>
