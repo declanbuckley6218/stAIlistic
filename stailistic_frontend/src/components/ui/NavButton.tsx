@@ -7,7 +7,6 @@ interface NavButtonProps {
     buttonText: string;
     smallerText: string;
     icon: React.ReactNode;
-    currentPage: boolean;
 }
 export default function NavButton({
     pageTitle,
