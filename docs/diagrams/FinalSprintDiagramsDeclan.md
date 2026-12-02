@@ -1,10 +1,9 @@
-# AI Portion of outfits was done after my mortion and wasn't apart of my responsibilities so diagrams will not include some AI components not included in the app
+#### AI Portion of outfits was done after my mortion and wasn't apart of my responsibilities so diagrams will not include some AI components now included in the app
 
 ### Conceptual Class Diagram
 
 ```mermaid
 classDiagram
-    direction TB
 
     class AppUser{
         -userid
@@ -12,6 +11,7 @@ classDiagram
         +email
         -password
     }
+
     class ClothingItem{
         (in wardrobe)
         +Item_id
@@ -29,12 +29,12 @@ classDiagram
         +style
         +applicable/intendended event
     }
-    class OutfitClothingItems{
+
+    class OutfitClothingItems {
         (junction table for many items to many outfits)
         +outfit_id
         +item_id
         +outfit_item_id
-        
     }
 
     AppUser --> ClothingItem : Owns & Uploads
