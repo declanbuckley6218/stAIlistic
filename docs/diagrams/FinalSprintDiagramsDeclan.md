@@ -1,9 +1,11 @@
-### Conceptual Class Diagram
+### Conceptual Class Diagram (NO AI)
 
 ```mermaid
+classDiagram
+    direction TB
 
     class AppUser{
-        - userid
+        -userid
         +name
         +email
         -password
@@ -30,6 +32,11 @@
         +outfit_item_id
         
     }
+
+    AppUser --> ClothingItem (wardrobe) : Owns & Uploads
+    AppUser --> Outfit : Creates
+    Outfit --> OutfitClothingItems (junction table for many to many) : Contains
+    ClothingItem (wardrobe) --> OutfitClothingItems (junction table for many to many) : Is apart of
 ```
 
 
