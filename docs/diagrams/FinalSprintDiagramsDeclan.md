@@ -5,42 +5,41 @@
 ```mermaid
 classDiagram
 
-    class AppUser{
-        -userid
-        +name
-        +email
-        -password
+    classDiagram
+    class AppUser {
+        userid
+        name
+        email
+        password
     }
 
-    class ClothingItem{
-        (in wardrobe)
-        +Item_id
-        +name
-        +size
-        +image
-        +color
-        +category
+    class ClothingItem {
+        Item_id
+        name
+        size
+        image
+        color
+        category
     }
 
     class Outfit {
-        +Outfit_id
-        +Name
-        +descripton
-        +style
-        +applicable/intendended event
+        Outfit_id
+        Name
+        description
+        style
+        intended_event
     }
 
     class OutfitClothingItems {
-        (junction table for many items to many outfits)
-        +outfit_id
-        +item_id
-        +outfit_item_id
+        outfit_id
+        item_id
+        outfit_item_id
     }
 
-    AppUser --> ClothingItem : Owns & Uploads
-    AppUser --> Outfit : Creates
-    Outfit --> OutfitClothingItems : Contains
-    ClothingItem --> OutfitClothingItems : Is apart of
+    AppUser "1" --> "*" ClothingItem : Owns and uploads
+    AppUser "1" --> "*" Outfit : Creates
+    Outfit "1" --> "*" OutfitClothingItems : Contains
+    ClothingItem "1" --> "*" OutfitClothingItems : Is part of
 ```
 
 
