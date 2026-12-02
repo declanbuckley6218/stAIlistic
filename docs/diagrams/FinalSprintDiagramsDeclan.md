@@ -5,7 +5,6 @@
 ```mermaid
 classDiagram
 
-    classDiagram
     class AppUser {
         userid
         name
