@@ -1,4 +1,6 @@
-### Conceptual Class Diagram (NO AI)
+# AI Portion of outfits was done after my mortion and wasn't apart of my responsibilities so diagrams will not include some AI components not included in the app
+
+### Conceptual Class Diagram
 
 ```mermaid
 classDiagram
@@ -10,7 +12,8 @@ classDiagram
         +email
         -password
     }
-    class ClothingItem (wardrobe){
+    class ClothingItem{
+        (in wardrobe)
         +Item_id
         +name
         +size
@@ -26,21 +29,22 @@ classDiagram
         +style
         +applicable/intendended event
     }
-    class OutfitClothingItems (junction table for many to many){
+    class OutfitClothingItems{
+        (junction table for many items to many outfits)
         +outfit_id
         +item_id
         +outfit_item_id
         
     }
 
-    AppUser --> ClothingItem (wardrobe) : Owns & Uploads
+    AppUser --> ClothingItem : Owns & Uploads
     AppUser --> Outfit : Creates
-    Outfit --> OutfitClothingItems (junction table for many to many) : Contains
-    ClothingItem (wardrobe) --> OutfitClothingItems (junction table for many to many) : Is apart of
+    Outfit --> OutfitClothingItems : Contains
+    ClothingItem --> OutfitClothingItems : Is apart of
 ```
 
 
-### Outfitter Detailed UML Class Diagram (NO AI)
+### Outfitter Detailed UML Class Diagram
 ```mermaid 
 classDiagram
     direction TB
@@ -50,7 +54,6 @@ classDiagram
         -boolean loading
         -string searchQuery
         -string selectedStyle
-        -string selectedEvent
         +loadOutfits()
         +filterOutfits()
         +openCreateDialog()
@@ -149,7 +152,7 @@ classDiagram
     WardrobeService --> OracleDatabase : retrieves clothing
 ```
 
-### Detailed Class Diagrams - Wardrobe and Outfitter (NO AI)
+### Detailed Class Diagrams - Wardrobe and Outfitter
 ```mermaid
 classDiagram
     class AppUser {
@@ -206,4 +209,46 @@ classDiagram
     WardrobeController --> WardrobeService : uses
     OutfitterService --> OutfitInterface : manages
     OutfitInterface --> ClothingItem : references
+```
+
+### DASHBOARD SEQUENCE DIAGRAM 
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Dashboard as Dashboard Page
+    participant Wardrobe as Wardrobe Page
+    participant Outfitter as Outfitter Page
+    participant DB as Oracle Database
+
+    User->>Dashboard: Log in / Open Dashboard
+    Dashboard->>DB: Retrieve user information
+    DB-->>Dashboard: Return user data
+    Dashboard-->>User: Display Dashboard
+
+    alt Navigate to Wardrobe
+        User->>Dashboard: Select Wardrobe
+        Dashboard->>Wardrobe: Open Wardrobe Page
+        Wardrobe->>DB: Retrieve clothing items
+        DB-->>Wardrobe: Return wardrobe data
+        Wardrobe-->>User: Display clothing collection
+        User->>Wardrobe: Search / Add / Edit / Delete items
+        Wardrobe->>DB: Save changes
+        DB-->>Wardrobe: Confirm changes
+        Wardrobe-->>User: Update Wardrobe
+    else Navigate to Outfitter
+        User->>Dashboard: Select Outfitter
+        Dashboard->>Outfitter: Open Outfitter Page
+        Outfitter->>DB: Retrieve saved outfits
+        DB-->>Outfitter: Return outfit data
+        Outfitter-->>User: Display outfits
+        User->>Outfitter: Create / Edit / Delete outfit
+        Outfitter->>DB: Save changes
+        DB-->>Outfitter: Confirm changes
+        Outfitter-->>User: Update Outfitter
+    end
+
+    User->>Dashboard: Return to Dashboard
+    Dashboard-->>User: Display Dashboard
+
 ```
